@@ -1,14 +1,10 @@
 # AI for Governance
 
-Tools, APIs, and data sources for civic technology and legislative transparency in Germany.
-
 ---
 
 ## API & Data Sources
 
-A curated directory of government APIs, open data portals, and civic tech projects across all levels of German government - federal, state, and municipal.
-
----
+Government APIs, open data portals, and civic tech projects for legislative transparency in Germany - federal, state, and municipal.
 
 ### Federal (Bund)
 
@@ -194,4 +190,4 @@ A curated directory of government APIs, open data portals, and civic tech projec
 - **Federal:** Well-covered. DIP API + Abgeordnetenwatch handle most use cases.
 - **State:** Patchy. Berlin (XML exports) and Hessen (StarWeb) are best. Most states have no public API - dokukratie scraper fills part of the gap.
 - **Municipal:** Depends entirely on whether a city implements OParl. Poliscope has the broadest coverage but requires API access. Many smaller municipalities have no digital access at all.
-- **Unified alerting:** No single service exists that tracks legislative changes across all three levels. Building one would require combining DIP API (federal) + dokukratie (state) + OParl/Poliscope (municipal).
+- **Unified alerting:** No single service tracks legislative changes across all three levels. Building one would require combining DIP API (federal) + dokukratie (state) + OParl/Poliscope (municipal).
