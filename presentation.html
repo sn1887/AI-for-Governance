@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI for Governance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+
+  <style>
+    :root {
+      --bg-primary: #F2EBE0;
+      --bg-surface: #EAE3D7;
+      --bg-highlight: #E2DBCE;
+      --text-primary: #1A1714;
+      --text-secondary: #6B6560;
+      --text-tertiary: #9C958E;
+      --accent: #2E5090;
+      --accent-soft: rgba(46,80,144,0.08);
+      --border: #DDD7CE;
+      --grain-opacity: 0.025;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .reveal {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+    }
+    .reveal .slides { text-align: left; }
+
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      color: var(--text-primary);
+      text-transform: none;
+      text-shadow: none;
+      letter-spacing: -0.02em;
+      margin: 0;
+      padding: 0;
+    }
+    .reveal h1 {
+      font-size: 88px;
+      line-height: 1.08;
+    }
+    .reveal h2 {
+      font-size: 64px;
+      line-height: 1.12;
+    }
+    .reveal h3 {
+      font-size: 42px;
+      line-height: 1.2;
+    }
+    .reveal p {
+      font-size: 32px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-top: 28px;
+      max-width: 70%;
+    }
+
+    .reveal .slides section {
+      background: var(--bg-primary);
+      padding: 0 120px 0 10%;
+      height: 100% !important;
+      top: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+
+    .reveal .slides section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: var(--grain-opacity);
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: multiply;
+    }
+    .reveal .slides section > * { position: relative; z-index: 1; }
+
+    /* Hook + Close: centered */
+    .slide-centered {
+      align-items: center !important;
+      text-align: center;
+      padding: 100px 10% !important;
+    }
+    .slide-centered p { max-width: 60%; }
+
+    .eyebrow {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+
+    .accent { color: var(--accent); }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      gap: 100px;
+      margin-top: 48px;
+    }
+    .stat .number {
+      font-family: 'Instrument Serif', serif;
+      font-size: 96px;
+      font-weight: 400;
+      color: var(--accent);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat .label {
+      font-size: 22px;
+      color: var(--text-tertiary);
+      margin-top: 12px;
+      max-width: 220px;
+    }
+
+    /* Flow */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      padding: 14px 24px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 22px;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+    }
+    .flow-node.highlight {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .flow-arrow {
+      color: var(--text-tertiary);
+      font-size: 24px;
+    }
+
+    /* Items */
+    .items {
+      margin-top: 40px;
+    }
+    .items .item {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+    }
+    .items .item:last-child { border-bottom: 1px solid var(--border); }
+    .items .item-label {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .items .item-text {
+      font-size: 28px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Level cards for the 3-tier slide */
+    .levels {
+      display: flex;
+      gap: 40px;
+      margin-top: 48px;
+    }
+    .level {
+      flex: 1;
+      padding: 32px;
+      background: var(--bg-surface);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .level-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 32px;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+    .level-sources {
+      font-size: 20px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .level-sources strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .level-tag {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .tag-good {
+      background: rgba(29,122,75,0.1);
+      color: #1D7A4B;
+    }
+    .tag-patchy {
+      background: rgba(180,120,40,0.1);
+      color: #B47828;
+    }
+    .tag-varies {
+      background: rgba(166,61,47,0.1);
+      color: #A63D2F;
+    }
+
+    /* Gap highlight */
+    .gap-callout {
+      margin-top: 48px;
+      padding: 28px 36px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+    }
+    .gap-callout p {
+      font-size: 28px;
+      color: var(--text-primary);
+      margin: 0;
+      max-width: 100%;
+    }
+
+    /* Closing metadata */
+    .closing-meta {
+      font-size: 22px;
+      color: var(--text-tertiary);
+      margin-top: 48px;
+      letter-spacing: 0.02em;
+    }
+    .closing-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Next steps items */
+    .next-items {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .next-item {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+    .next-num {
+      font-family: 'Instrument Serif', serif;
+      font-size: 48px;
+      color: var(--accent);
+      line-height: 1;
+      min-width: 48px;
+    }
+    .next-text {
+      font-size: 28px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Slide 1: Hook -->
+      <section class="slide-centered">
+        <h1>Democracy generates data.<br><span class="accent">Nobody connects it.</span></h1>
+        <p>Legislative transparency across every level of German government.</p>
+      </section>
+
+      <!-- Slide 2: How It Works -->
+      <section>
+        <div class="eyebrow">How It Works</div>
+        <h2>Your legislative profile.<br>Your alerts. Your influence.</h2>
+        <div class="flow" style="margin-top: 48px;">
+          <div class="flow-node highlight">Set your profile</div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">AI monitors all 3 levels</div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">Get alerted on what affects you</div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node highlight">See how to act</div>
+        </div>
+        <p>Tell us who you are - citizen, business, NGO, journalist. We watch federal, state, and municipal legislation and notify you when something affects you, with concrete ways to influence the outcome.</p>
+      </section>
+
+      <!-- Slide 3: Problem -->
+      <section>
+        <div class="eyebrow">The Problem</div>
+        <h2>Three levels of government.<br>Zero unified access.</h2>
+        <p>Federal, state, and municipal parliaments each publish data through separate systems, formats, and APIs - most with no API at all.</p>
+        <div class="flow">
+          <div class="flow-node">Bundestag</div>
+          <div class="flow-arrow">/</div>
+          <div class="flow-node">16 Landtage</div>
+          <div class="flow-arrow">/</div>
+          <div class="flow-node">11,000+ Kommunen</div>
+          <div class="flow-arrow">=</div>
+          <div class="flow-node highlight">No single view</div>
+        </div>
+      </section>
+
+      <!-- Slide 4: How - 3 Levels -->
+      <section>
+        <div class="eyebrow">The Landscape</div>
+        <h2>Mapped across every level</h2>
+        <div class="levels">
+          <div class="level">
+            <div class="level-tag tag-good">Well covered</div>
+            <div class="level-title">Federal</div>
+            <div class="level-sources">
+              <strong>DIP API</strong> - bills, protocols, procedures<br>
+              <strong>Abgeordnetenwatch</strong> - votes, profiles<br>
+              <strong>GovData</strong> - 120K+ datasets<br>
+              + 8 more sources
+            </div>
+          </div>
+          <div class="level">
+            <div class="level-tag tag-patchy">Patchy</div>
+            <div class="level-title">State</div>
+            <div class="level-sources">
+              <strong>dokukratie</strong> - scrapes all 16 states<br>
+              <strong>Parlamentsspiegel</strong> - cross-state search<br>
+              Most states: no public API
+            </div>
+          </div>
+          <div class="level">
+            <div class="level-tag tag-varies">Varies</div>
+            <div class="level-title">Municipal</div>
+            <div class="level-sources">
+              <strong>Poliscope</strong> - 90% of municipalities<br>
+              <strong>OParl</strong> - council data standard<br>
+              Adoption depends on city
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Validation -->
+      <section>
+        <div class="eyebrow">Coverage</div>
+        <h2>The numbers</h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="number">30+</div>
+            <div class="label">Federal APIs documented via bund.dev</div>
+          </div>
+          <div class="stat">
+            <div class="number">16</div>
+            <div class="label">State parliaments mapped</div>
+          </div>
+          <div class="stat">
+            <div class="number">90%</div>
+            <div class="label">Municipal coverage through Poliscope</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Next Steps -->
+      <section>
+        <div class="eyebrow">What's Next</div>
+        <h2>From data map to live platform</h2>
+        <div class="next-items">
+          <div class="next-item">
+            <div class="next-num">1</div>
+            <div class="next-text">Personal profiles - location, industry, interests - so alerts are relevant to you</div>
+          </div>
+          <div class="next-item">
+            <div class="next-num">2</div>
+            <div class="next-text">AI-powered alerts when legislation at any level affects your profile</div>
+          </div>
+          <div class="next-item">
+            <div class="next-num">3</div>
+            <div class="next-text">Actionable next steps - public consultations, petitions, representatives to contact</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Close -->
+      <section class="slide-centered">
+        <h1>AI for Governance</h1>
+        <p>Legislative transparency for every level of German government.</p>
+        <div class="closing-meta">
+          TUM.ai Venture Labs &middot; github.com/sn1887/AI-for-Governance
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1920, height: 1080,
+      margin: 0.04,
+      hash: true,
+      transition: 'fade',
+      transitionSpeed: 'slow',
+      controls: false,
+      progress: false,
+      center: false,
+    });
+  </script>
+</body>
+</html>
