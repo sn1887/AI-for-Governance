@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { governanceNotices, sourceGroups } from "./data/notices.js";
 import { buildDiscoveredProfile, matchNotices } from "./lib/matching.js";
 
